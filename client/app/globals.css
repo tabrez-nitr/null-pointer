@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import 'remixicon/fonts/remixicon.css';
+
+:root {
+  /* Notion palette */
+  --notion-bg: #ffffff;
+  --notion-bg-secondary: #f7f6f3;
+  --notion-bg-hover: #efefef;
+  --notion-bg-active: #e8e7e4;
+  --notion-text: #37352f;
+  --notion-text-secondary: #787774;
+  --notion-text-tertiary: #b4b4b0;
+  --notion-border: #e9e9e7;
+  --notion-divider: #e9e9e7;
+  --notion-sidebar-bg: #fbfbfa;
+  --notion-sidebar-hover: #efefef;
+  --notion-accent: #2eaadc;
+  --notion-accent-soft: #e7f3f8;
+  --notion-red: #eb5757;
+  --notion-red-soft: #fce4e4;
+  --notion-green: #4dab9a;
+
+  --background: #ffffff;
+  --foreground: #37352f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Inter', var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--notion-accent-soft);
+  color: var(--notion-text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--notion-text-tertiary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--notion-text-secondary);
+}
+
+/* Custom Notion utility animations */
+@keyframes notion-fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes notion-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
